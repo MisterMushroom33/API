@@ -53,14 +53,16 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
+import os
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'bookstore_db',
-        'USER': 'bookstore_user',
-        'PASSWORD': 'bookstore_pass',
-        'HOST': 'localhost',
-        'PORT': '5433',
+        'NAME': os.environ.get('POSTGRES_DB', 'bookstore_db'),
+        'USER': os.environ.get('POSTGRES_USER', 'bookstore_user'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'bookstore_pass'),
+        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5433'),
     }
 }
 
